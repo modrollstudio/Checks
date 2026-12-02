@@ -29,6 +29,11 @@ public class RestGameTests {
         RestScenarios.aHitDieHealsAtLeastOne(helper);
     }
 
+    @GameTest(template = TEMPLATE, batch = "rest_given")
+    public void anotherModGivesAShortRest(GameTestHelper helper) {
+        RestScenarios.anotherModGivesAShortRest(helper);
+    }
+
     @GameTest(template = TEMPLATE, batch = "rest_hit_dice_off")
     public void aShortRestWithHitDiceOffHealsNothing(GameTestHelper helper) {
         RestScenarios.aShortRestWithHitDiceOffHealsNothing(helper);

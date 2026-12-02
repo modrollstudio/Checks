@@ -108,6 +108,7 @@ See [character-creation.md](character-creation.md).
 | `hitDiceLeft(player)` | the Hit Dice the player can still spend; `0` while Hit Dice are off |
 | `addRestBlocker(predicate)` | registers a `Predicate<ServerPlayer>`; while it answers true the player can't rest |
 | `onRest(listener)` | registers a `Consumer<RestEvent>`, called when a rest is done |
+| `shortRest(player)` | gives the player a short rest's benefits now, as Prayer of Healing does; `false` while short rests are off. Since 0.2.4 |
 
 A blocker is asked on the server thread when a player starts a short rest and every tick while they
 rest. While it answers true, no rest starts and a rest under way breaks before any Hit Die is spent. It

@@ -191,6 +191,51 @@ public final class RestScenarios {
         helper.succeed();
     }
 
+    public static void anotherModGivesAShortRest(GameTestHelper helper) {
+        List<Packet<?>> sent = new ArrayList<>();
+        ServerPlayer player = rester(helper, "rest-given", sent);
+        try {
+            withRest(
+                    shortRestOf(0),
+                    () -> unprofiled(() -> {
+                        PlayerBodies.sync(player);
+                        expectEquals(helper, 24, (int) player.getMaxHealth(), "max health at level 5");
+                        player.setHealth(13f);
+                        sent.clear();
+                        boolean given = withDice(() -> ChecksApi.shortRest(player), 6, 6);
+                        expect(helper, given, "a short rest must be given");
+                        expect(helper, !Rests.resting(player), "a given short rest needs no campfire");
+                        expect(
+                                helper,
+                                player.getHealth() == 24f,
+                                "two 6s must heal to full, health was " + player.getHealth());
+                        expectRestLine(helper, sent, "checks.rest.short.spent", 2, 11);
+                        expectRests(helper, player, List.of(RestKind.SHORT), "after a given short rest");
+                        return null;
+                    }));
+            withRest(
+                    new ScoresConfig.RestSettings(
+                            DEFAULTS.hitDice(),
+                            new ScoresConfig.ShortRestSettings(
+                                    false,
+                                    0,
+                                    DEFAULTS.shortRest().campfireRadius(),
+                                    DEFAULTS.shortRest().monsterRange(),
+                                    DEFAULTS.shortRest().monsterHeight()),
+                            DEFAULTS.longRest()),
+                    () -> unprofiled(() -> {
+                        player.setHealth(13f);
+                        expect(helper, !ChecksApi.shortRest(player), "no short rest while short rests are off");
+                        expect(helper, player.getHealth() == 13f, "nothing must heal while short rests are off");
+                        expectRests(helper, player, List.of(RestKind.SHORT), "with short rests off");
+                        return null;
+                    }));
+        } finally {
+            cleanUp(helper, player);
+        }
+        helper.succeed();
+    }
+
     public static void aShortRestWithHitDiceOffHealsNothing(GameTestHelper helper) {
         List<Packet<?>> sent = new ArrayList<>();
         ServerPlayer player = rester(helper, "rest-no-hd", sent);
