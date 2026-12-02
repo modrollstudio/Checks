@@ -33,6 +33,10 @@ spend a die before you see its roll. One chat line says what the rest did:
 With a full food bar vanilla's own regeneration heals about as much in those 50 seconds. Hit Dice are
 healing that costs no food, and the only way to heal in a pack that turns `naturalRegeneration` off.
 
+Another mod's spell can give a short rest's benefits at once, such as Critfall: Spells' Prayer of
+Healing: the same Hit Dice and chat line, with no campfire and no wait. Not while
+`short_rest.enabled` is `false`.
+
 ## Long rest
 
 **Sleeping through the night** is a long rest for every player asleep when the night is skipped. As in

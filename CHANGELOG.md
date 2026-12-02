@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-12-02 (alpha)
+
+Requires Critfall 0.2.20 or newer.
+
+- For other mods: `ChecksApi.shortRest(player)` gives a player a short rest's benefits at once, as Critfall: Spells' Prayer of Healing does: Hit Dice are spent as at a campfire, and `onRest` listeners hear a short rest. It does nothing while `rest.short_rest.enabled` is `false`.
+
 ## 0.2.3 — 2026-11-19 (alpha)
 
 Requires Critfall 0.2.20 or newer.

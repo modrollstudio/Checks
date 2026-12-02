@@ -23,6 +23,11 @@ public class RestGameTests implements FabricGameTest {
         RestScenarios.aHitDieHealsAtLeastOne(helper);
     }
 
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "rest_given")
+    public void anotherModGivesAShortRest(GameTestHelper helper) {
+        RestScenarios.anotherModGivesAShortRest(helper);
+    }
+
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "rest_hit_dice_off")
     public void aShortRestWithHitDiceOffHealsNothing(GameTestHelper helper) {
         RestScenarios.aShortRestWithHitDiceOffHealsNothing(helper);
