@@ -128,6 +128,15 @@ public final class Rests {
         interrupt(player, FallbackText.of(KEY + "reason.attacked"));
     }
 
+    /** A short rest's benefits at once, as Prayer of Healing gives them; false while short rests are off. */
+    public static boolean shortRest(ServerPlayer player) {
+        if (!shortRestsOn()) {
+            return false;
+        }
+        finish(player);
+        return true;
+    }
+
     private static void finish(ServerPlayer player) {
         if (settings().hitDice().enabled()) {
             spendHitDice(player);

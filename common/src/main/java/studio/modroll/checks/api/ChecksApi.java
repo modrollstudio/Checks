@@ -93,6 +93,14 @@ public final class ChecksApi {
         return Rests.hitDiceLeft(player);
     }
 
+    /**
+     * Gives {@code player} a short rest's benefits now, as Prayer of Healing does: Hit Dice spent as at a campfire, and
+     * the rest listeners told. False, and nothing given, while {@code rest.short_rest.enabled} is off. Since 0.2.4.
+     */
+    public static boolean shortRest(ServerPlayer player) {
+        return Rests.shortRest(player);
+    }
+
     public static void onBeforeCheck(Consumer<BeforeCheckEvent> listener) {
         CheckEvents.addBeforeListener(listener);
     }
