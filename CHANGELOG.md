@@ -2,6 +2,7 @@
 
 ## 0.2.5 — unreleased (alpha)
 
+- A player guide for new players, in `docs/player-guide.md` and on modroll.studio.
 - New hand drawn mod icon.
 
 ## 0.2.4 — 2026-12-02 (alpha)
