@@ -8,6 +8,8 @@ and a proficiency bonus for every player and mob, with every die rolled through 
 players build a character on first join and level from 1 to 20 as they play. Critfall works
 without it.
 
+New to Checks? Read the [player guide](docs/player-guide.md).
+
 ## Requirements
 
 - Minecraft 1.21.1 with NeoForge 21.1+, or Fabric Loader 0.16.9+ with Fabric API

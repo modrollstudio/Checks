@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 — 2026-12-14 (alpha)
+
+- A player guide for new players, in `docs/player-guide.md` and on modroll.studio.
+- New hand drawn mod icon.
+
 ## 0.2.4 — 2026-12-02 (alpha)
 
 Requires Critfall 0.2.20 or newer.
