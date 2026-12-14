@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.5 — unreleased (alpha)
+## 0.2.5 — 2026-12-14 (alpha)
 
 - A player guide for new players, in `docs/player-guide.md` and on modroll.studio.
 - New hand drawn mod icon.
