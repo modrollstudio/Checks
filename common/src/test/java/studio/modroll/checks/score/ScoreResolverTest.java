@@ -48,7 +48,8 @@ class ScoreResolverTest {
             CONFIG.deathMessages(),
             CONFIG.exploration(),
             CONFIG.rest(),
-            CONFIG.playerRolls());
+            CONFIG.playerRolls(),
+            CONFIG.viewOthers());
 
     @Test
     void mobUsesProfileWhenPresent() {
@@ -116,7 +117,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
         assertEquals(
                 10,
                 ScoreResolver.resolveScore(
@@ -217,7 +219,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
         assertEquals(0, ScoreResolver.resolveSkillBonus(STEALTH, skillProfile(3), OptionalInt.of(5), noSkills));
     }
 
@@ -447,7 +450,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
     }
 
     private static ScoresConfig withProficiency(boolean enabled, int defaultBonus) {
@@ -470,7 +474,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
     }
 
     @Test
@@ -653,7 +658,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
     }
 
     private static int playerStrength(Optional<CharacterBuild> character, ScoresConfig config) {
@@ -716,7 +722,8 @@ class ScoreResolverTest {
                 CONFIG.deathMessages(),
                 CONFIG.exploration(),
                 CONFIG.rest(),
-                CONFIG.playerRolls());
+                CONFIG.playerRolls(),
+                CONFIG.viewOthers());
     }
 
     private static Optional<EntityScoreProfile> abilities(String abilities) {

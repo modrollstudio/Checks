@@ -290,6 +290,7 @@ public final class ScoresConfigLoader {
               },
               "roll_messages": { "enabled": true, "duration_ticks": 240 },
               "player_rolls": { "enabled": true, "radius": 16 },
+              "commands": { "view_others": false },
               "death_messages": { "enabled": true, "window_ticks": 1200 },
               "exploration": {
                 "leap": { "enabled": true, "dc": 12, "boost": 0.15, "min_drop": 3 },
@@ -388,6 +389,7 @@ public final class ScoresConfigLoader {
         ScoresConfig.ExplorationSettings exploration = ExplorationConfigParser.parse(j.object("exploration"));
         ScoresConfig.RestSettings rest = parseRest(j.object("rest"));
         ScoresConfig.PlayerRollSettings playerRolls = parsePlayerRolls(j.object("player_rolls"));
+        boolean viewOthers = j.object("commands").getBool("view_others", ScoresConfig.DEFAULTS.viewOthers());
 
         j.finish();
         return new ScoresConfig(
@@ -409,7 +411,8 @@ public final class ScoresConfigLoader {
                 deathMessages,
                 exploration,
                 rest,
-                playerRolls);
+                playerRolls,
+                viewOthers);
     }
 
     private static ScoresConfig.RestSettings parseRest(LenientJson json) {

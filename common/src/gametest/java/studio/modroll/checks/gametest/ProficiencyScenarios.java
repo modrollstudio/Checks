@@ -298,7 +298,8 @@ public final class ProficiencyScenarios {
                     live.deathMessages(),
                     live.exploration(),
                     live.rest(),
-                    live.playerRolls());
+                    live.playerRolls(),
+                    live.viewOthers());
 
             withConfig(
                     proficiencyOff,
