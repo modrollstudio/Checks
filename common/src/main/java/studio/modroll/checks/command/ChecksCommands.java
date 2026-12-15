@@ -75,6 +75,8 @@ public final class ChecksCommands {
             new SimpleCommandExceptionType(FallbackText.of("commands.checks.error.expertise_on_save"));
     private static final SimpleCommandExceptionType ROLL_FOR_OTHERS =
             new SimpleCommandExceptionType(FallbackText.of("commands.checks.error.roll_for_others"));
+    private static final SimpleCommandExceptionType GET_FOR_OTHERS =
+            new SimpleCommandExceptionType(FallbackText.of("commands.checks.error.get_for_others"));
     private static final SimpleCommandExceptionType LEVELLING_DISABLED =
             new SimpleCommandExceptionType(FallbackText.of("commands.checks.error.levelling_disabled"));
 
@@ -147,7 +149,7 @@ public final class ChecksCommands {
     }
 
     private static int getAll(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        LivingEntity target = livingTarget(ctx);
+        LivingEntity target = viewTarget(ctx);
         List<Component> abilities = Arrays.stream(Ability.values())
                 .map(ability -> describe(ability, ScoreService.abilityScore(target, ability)))
                 .toList();
@@ -174,7 +176,7 @@ public final class ChecksCommands {
     }
 
     private static int getOne(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        LivingEntity target = livingTarget(ctx);
+        LivingEntity target = viewTarget(ctx);
         return switch (stat(ctx)) {
             case Ability ability -> {
                 int score = ScoreService.abilityScore(target, ability);
@@ -256,6 +258,15 @@ public final class ChecksCommands {
     private static boolean mayRoll(CommandSourceStack source) {
         return source.hasPermission(OP_PERMISSION_LEVEL)
                 || (ScoresRuntime.config().playerRolls().enabled() && source.isPlayer());
+    }
+
+    private static LivingEntity viewTarget(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        LivingEntity target = livingTarget(ctx);
+        if (!ctx.getSource().hasPermission(OP_PERMISSION_LEVEL)
+                && target != ctx.getSource().getPlayer()) {
+            throw GET_FOR_OTHERS.create();
+        }
+        return target;
     }
 
     private static LivingEntity rollTarget(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
