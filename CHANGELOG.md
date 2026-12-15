@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6 — 2026-12-15 (alpha)
+
+- `/checks get` shows another player's or a mob's scores to ops only, as `/checks roll` for a target already was. Players may name themselves.
+- `commands.view_others` in `config/checks/scores.json` (default `false`) lets any player use `/checks get` on others.
+- `/checks get` with no target shows your own scores.
+
 ## 0.2.5 — 2026-12-14 (alpha)
 
 - A player guide for new players, in `docs/player-guide.md` and on modroll.studio.

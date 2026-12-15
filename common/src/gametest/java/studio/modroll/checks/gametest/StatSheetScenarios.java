@@ -144,7 +144,8 @@ public final class StatSheetScenarios {
                 live.deathMessages(),
                 live.exploration(),
                 live.rest(),
-                live.playerRolls());
+                live.playerRolls(),
+                live.viewOthers());
     }
 
     private static void expectAbilities(GameTestHelper helper, StatSheet sheet) {

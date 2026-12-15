@@ -90,6 +90,21 @@ public class CheckGameTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public void aPlayerViewsOnlyThemselvesWithViewOthersOff(GameTestHelper helper) {
+        PlayerRollScenarios.aPlayerViewsOnlyThemselvesWithViewOthersOff(helper);
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void theShortFormGetShowsThePlayerWhoRunsIt(GameTestHelper helper) {
+        PlayerRollScenarios.theShortFormGetShowsThePlayerWhoRunsIt(helper);
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void viewOthersLetsAPlayerViewAnotherPlayerAndAMob(GameTestHelper helper) {
+        PlayerRollScenarios.viewOthersLetsAPlayerViewAnotherPlayerAndAMob(helper);
+    }
+
+    @GameTest(template = TEMPLATE)
     public void commandResultsWorkWithExecuteStore(GameTestHelper helper) {
         CheckScenarios.commandResultsWorkWithExecuteStore(helper);
     }

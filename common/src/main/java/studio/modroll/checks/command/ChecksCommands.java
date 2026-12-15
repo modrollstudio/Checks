@@ -85,8 +85,9 @@ public final class ChecksCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal(ROOT)
                 .then(Commands.literal("get")
+                        .executes(ctx -> getAll(ctx, ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("target", EntityArgument.entity())
-                                .executes(ChecksCommands::getAll)
+                                .executes(ctx -> getAll(ctx, viewTarget(ctx)))
                                 .then(statArgument().executes(ChecksCommands::getOne))))
                 .then(Commands.literal("set")
                         .requires(source -> source.hasPermission(OP_PERMISSION_LEVEL))
@@ -148,8 +149,7 @@ public final class ChecksCommands {
         return Commands.argument("stat", ResourceLocationArgument.id()).suggests(STAT_SUGGESTIONS);
     }
 
-    private static int getAll(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        LivingEntity target = viewTarget(ctx);
+    private static int getAll(CommandContext<CommandSourceStack> ctx, LivingEntity target) {
         List<Component> abilities = Arrays.stream(Ability.values())
                 .map(ability -> describe(ability, ScoreService.abilityScore(target, ability)))
                 .toList();
@@ -262,7 +262,8 @@ public final class ChecksCommands {
 
     private static LivingEntity viewTarget(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         LivingEntity target = livingTarget(ctx);
-        if (!ctx.getSource().hasPermission(OP_PERMISSION_LEVEL)
+        if (!ScoresRuntime.config().viewOthers()
+                && !ctx.getSource().hasPermission(OP_PERMISSION_LEVEL)
                 && target != ctx.getSource().getPlayer()) {
             throw GET_FOR_OTHERS.create();
         }

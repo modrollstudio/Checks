@@ -76,7 +76,7 @@ class ChecksHelpTest {
         assertEquals(
                 List.of(
                         "Checks commands (/checks help <command> for details):",
-                        "/checks get <target> [ability/skill]",
+                        "/checks get [target [ability/skill]]",
                         "  Shows an entity's scores, proficiency, saves and skills.",
                         "/checks help [command]",
                         "  Lists the /checks commands you can use."),

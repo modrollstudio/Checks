@@ -122,7 +122,8 @@ class BeforeCheckEventTest {
                 defaults.deathMessages(),
                 defaults.exploration(),
                 defaults.rest(),
-                defaults.playerRolls()));
+                defaults.playerRolls(),
+                defaults.viewOthers()));
 
         CheckEvents.fireBefore(event(OptionalInt.of(10), false, false));
 

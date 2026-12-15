@@ -4,6 +4,7 @@ import static studio.modroll.checks.gametest.ScenarioSupport.expect;
 import static studio.modroll.checks.gametest.ScenarioSupport.loginWatched;
 import static studio.modroll.checks.gametest.ScenarioSupport.logout;
 import static studio.modroll.checks.gametest.ScenarioSupport.newProfile;
+import static studio.modroll.checks.gametest.ScenarioSupport.spawnCalm;
 import static studio.modroll.checks.gametest.ScenarioSupport.withConfig;
 import static studio.modroll.checks.gametest.ScenarioSupport.withD20s;
 
@@ -15,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import studio.modroll.checks.data.ScoresConfig;
 import studio.modroll.checks.score.ScoresRuntime;
@@ -94,6 +96,61 @@ public final class PlayerRollScenarios {
         helper.succeed();
     }
 
+    public static void aPlayerViewsOnlyThemselvesWithViewOthersOff(GameTestHelper helper) {
+        ServerPlayer viewer = placed(helper, loginWatched(helper, newProfile("PgViewer"), new ArrayList<>()), 0);
+        ServerPlayer other = placed(helper, loginWatched(helper, newProfile("PgOther"), new ArrayList<>()), NEAR);
+        String mob = spawnCalm(helper, EntityType.ZOMBIE).getStringUUID();
+        try {
+            withViewOthers(false, () -> {
+                runAs(helper, viewer, "checks get PgViewer");
+                runAs(helper, viewer, "checks get PgViewer dex");
+                expectRefused(helper, viewer, "checks get PgOther", "viewing another player with view_others off");
+                expectRefused(helper, viewer, "checks get " + mob + " dex", "viewing a mob with view_others off");
+                return null;
+            });
+        } finally {
+            logout(helper, viewer);
+            logout(helper, other);
+        }
+        helper.succeed();
+    }
+
+    public static void theShortFormGetShowsThePlayerWhoRunsIt(GameTestHelper helper) {
+        List<Packet<?>> sent = new ArrayList<>();
+        ServerPlayer viewer = placed(helper, loginWatched(helper, newProfile("PgShort"), sent), 0);
+        try {
+            sent.clear();
+            runAs(helper, viewer, "checks get");
+            List<String> lines = chatLines(sent);
+            expect(
+                    helper,
+                    lines.stream().anyMatch(line -> line.startsWith("PgShort: str ")),
+                    "/checks get with no target must show the runner's own scores, showed " + lines);
+        } finally {
+            logout(helper, viewer);
+        }
+        helper.succeed();
+    }
+
+    public static void viewOthersLetsAPlayerViewAnotherPlayerAndAMob(GameTestHelper helper) {
+        ServerPlayer viewer = placed(helper, loginWatched(helper, newProfile("PgOnViewer"), new ArrayList<>()), 0);
+        ServerPlayer other = placed(helper, loginWatched(helper, newProfile("PgOnOther"), new ArrayList<>()), NEAR);
+        String mob = spawnCalm(helper, EntityType.ZOMBIE).getStringUUID();
+        try {
+            withViewOthers(true, () -> {
+                runAs(helper, viewer, "checks get PgOnOther");
+                runAs(helper, viewer, "checks get PgOnOther stealth");
+                runAs(helper, viewer, "checks get " + mob);
+                runAs(helper, viewer, "checks get " + mob + " dex");
+                return null;
+            });
+        } finally {
+            logout(helper, viewer);
+            logout(helper, other);
+        }
+        helper.succeed();
+    }
+
     private static ServerPlayer placed(GameTestHelper helper, ServerPlayer player, double east) {
         Vec3 pos = helper.absoluteVec(new Vec3(1.5 + east, 1, 1.5));
         player.moveTo(pos.x, pos.y, pos.z, 0, 0);
@@ -136,10 +193,15 @@ public final class PlayerRollScenarios {
     }
 
     private static List<String> rollLines(List<Packet<?>> sent) {
+        return chatLines(sent).stream()
+                .filter(line -> line.startsWith("PrRoller rolls"))
+                .toList();
+    }
+
+    private static List<String> chatLines(List<Packet<?>> sent) {
         return sent.stream()
                 .filter(packet -> packet instanceof ClientboundSystemChatPacket chat && !chat.overlay())
                 .map(packet -> ((ClientboundSystemChatPacket) packet).content().getString())
-                .filter(line -> line.startsWith("PrRoller rolls"))
                 .toList();
     }
 
@@ -165,6 +227,34 @@ public final class PlayerRollScenarios {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
+                        patched,
+                        live.viewOthers()),
+                body);
+    }
+
+    private static <T> T withViewOthers(boolean patched, Supplier<T> body) {
+        ScoresConfig live = ScoresRuntime.config();
+        return withConfig(
+                new ScoresConfig(
+                        live.playerDefaults(),
+                        live.derivation(),
+                        live.profilesEnabled(),
+                        live.skillsEnabled(),
+                        live.proficiency(),
+                        live.critfall(),
+                        live.statScreenEnabled(),
+                        live.creation(),
+                        live.levelling(),
+                        live.extensions(),
+                        live.body(),
+                        live.saves(),
+                        live.traits(),
+                        live.social(),
+                        live.rollMessages(),
+                        live.deathMessages(),
+                        live.exploration(),
+                        live.rest(),
+                        live.playerRolls(),
                         patched),
                 body);
     }

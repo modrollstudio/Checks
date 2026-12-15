@@ -166,7 +166,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -207,7 +208,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -270,7 +272,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -296,7 +299,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -322,7 +326,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -348,7 +353,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -379,7 +385,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -405,7 +412,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -431,7 +439,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -492,7 +501,8 @@ final class ScenarioSupport {
                         patched,
                         live.exploration(),
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -518,7 +528,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         patched,
                         live.rest(),
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 
@@ -544,7 +555,8 @@ final class ScenarioSupport {
                         live.deathMessages(),
                         live.exploration(),
                         patched,
-                        live.playerRolls()),
+                        live.playerRolls(),
+                        live.viewOthers()),
                 body);
     }
 

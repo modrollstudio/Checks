@@ -641,6 +641,13 @@ class ScoresConfigLoaderTest {
     }
 
     @Test
+    void viewOthersIsOffUnlessTurnedOn() {
+        assertFalse(parse("{}").viewOthers());
+        assertTrue(parse("{\"commands\": {\"view_others\": true}}").viewOthers());
+        assertEquals(List.of(), warnings);
+    }
+
+    @Test
     void preRollMessageConfigKeepsResultsUpForEightSeconds() {
         assertEquals(
                 new ScoresConfig.RollMessageSettings(true, 240),
