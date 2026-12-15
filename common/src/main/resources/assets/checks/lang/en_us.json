@@ -490,6 +490,7 @@
   "commands.checks.error.unknown_proficiency": "Unknown proficiency '%s', expected none, proficient or expertise",
   "commands.checks.error.expertise_on_save": "Saving throws can only be none or proficient, not expertise",
   "commands.checks.error.roll_for_others": "You can only roll for your own character",
+  "commands.checks.error.get_for_others": "You can only view your own character",
   "commands.checks.error.levelling_disabled": "Levelling is turned off (levelling.enabled in config/checks/scores.json)",
   "commands.checks.range.ability_scores": "Ability scores",
   "commands.checks.range.skill_bonuses": "Skill bonuses",
