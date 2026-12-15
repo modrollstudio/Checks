@@ -84,6 +84,21 @@ public class CheckGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void aPlayerViewsOnlyThemselvesWithViewOthersOff(GameTestHelper helper) {
+        PlayerRollScenarios.aPlayerViewsOnlyThemselvesWithViewOthersOff(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void theShortFormGetShowsThePlayerWhoRunsIt(GameTestHelper helper) {
+        PlayerRollScenarios.theShortFormGetShowsThePlayerWhoRunsIt(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void viewOthersLetsAPlayerViewAnotherPlayerAndAMob(GameTestHelper helper) {
+        PlayerRollScenarios.viewOthersLetsAPlayerViewAnotherPlayerAndAMob(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void commandResultsWorkWithExecuteStore(GameTestHelper helper) {
         CheckScenarios.commandResultsWorkWithExecuteStore(helper);
     }

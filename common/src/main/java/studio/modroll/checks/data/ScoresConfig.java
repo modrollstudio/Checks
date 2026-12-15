@@ -40,7 +40,8 @@ public record ScoresConfig(
         DeathMessageSettings deathMessages,
         ExplorationSettings exploration,
         RestSettings rest,
-        PlayerRollSettings playerRolls) {
+        PlayerRollSettings playerRolls,
+        boolean viewOthers) {
 
     public static final int FORMAT_VERSION = 2;
 
@@ -536,7 +537,8 @@ public record ScoresConfig(
                     new HitDiceSettings(true, 1.0, 1),
                     new ShortRestSettings(true, 1000, 3, 8, 5),
                     new LongRestSettings(true, 1.0, 1, true, true)),
-            new PlayerRollSettings(true, 16.0));
+            new PlayerRollSettings(true, 16.0),
+            false);
 
     private static Deal defaultDeal() {
         return new Deal(

@@ -234,7 +234,8 @@ public final class CheckScenarios {
                 live.deathMessages(),
                 live.exploration(),
                 live.rest(),
-                live.playerRolls());
+                live.playerRolls(),
+                live.viewOthers());
 
         withConfig(
                 skillsOff,
