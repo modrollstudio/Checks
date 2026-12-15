@@ -450,7 +450,7 @@
   "commands.checks.help.unknown": "No /checks command '%s' that you can use",
   "commands.checks.help.get.syntax": "/checks get <target> [ability/skill]",
   "commands.checks.help.get.description": "Shows an entity's scores, proficiency, saves and skills.",
-  "commands.checks.help.get.details": "Shows the target's six ability scores and modifiers, proficiency bonus, saving throws and every skill with its passive score, bonus sources included as on the stat screen. Name an ability or skill to show only that one. Works on any living entity.",
+  "commands.checks.help.get.details": "Shows the target's six ability scores and modifiers, proficiency bonus, saving throws and every skill with its passive score, bonus sources included as on the stat screen. Name an ability or skill to show only that one. Ops can check any living entity; players only themselves.",
   "commands.checks.help.get.example": "/checks get @s stealth",
   "commands.checks.help.set.syntax": "/checks set <player> <ability/skill/proficiency> <value>",
   "commands.checks.help.set.description": "Sets a player's ability score, skill bonus or proficiency bonus.",
