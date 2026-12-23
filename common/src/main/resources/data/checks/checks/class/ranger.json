@@ -26,5 +26,13 @@
     "str",
     "int",
     "cha"
+  ],
+  "training": [
+    "simple_weapons",
+    "martial_weapons",
+    "light_armor",
+    "medium_armor",
+    "shields",
+    "weapon_mastery"
   ]
 }

@@ -164,6 +164,21 @@ class PresetParseTest {
     }
 
     @Test
+    void classReadsTrainingAndKit() {
+        ClassPreset classPreset = classPreset("{\"hit_die\": 8,"
+                + " \"training\": [\"firearms\", \"pack:whips\", \"checks:firearms\"],"
+                + " \"kit\": [{\"item\": \"pack:pistol\", \"or\": \"minecraft:bread\", \"count\": 2},"
+                + " {\"item\": \"minecraft:torch\", \"or\": \"minecraft:bread\"}]}");
+        assertEquals(
+                List.of(ResourceLocation.parse("checks:firearms"), ResourceLocation.parse("pack:whips")),
+                classPreset.training());
+        assertEquals(
+                List.of(new KitItem(BREAD, 2), new KitItem(ResourceLocation.parse("minecraft:torch"), 1)),
+                classPreset.kit());
+        assertTrue(warnings.isEmpty());
+    }
+
+    @Test
     void presetsWithoutAnIconShowTheirKindsDefault() {
         assertEquals(PresetKind.SPECIES.defaultIcon(), species("{}").icon());
         assertEquals(

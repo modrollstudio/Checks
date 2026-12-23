@@ -38,6 +38,11 @@ public class PresetGameTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void theArtificerStartsWithATrainingAndAKit(GameTestHelper helper) {
+        PresetScenarios.theArtificerStartsWithATrainingAndAKit(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void presetsPersistInTheWorldSave(GameTestHelper helper) {
         PresetScenarios.presetsPersistInTheWorldSave(helper);
     }

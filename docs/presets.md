@@ -6,11 +6,12 @@ traits, no bonuses, no kit, and free skill picks.
 
 Checks ships these presets in its built-in datapack under the `checks` namespace. Names and
 mechanics come from the SRD 5.2 (see [Attribution](#attribution)); descriptions are our own. Miner,
-Farmer, Explorer and Smith are Minecraft-flavoured backgrounds of our own.
+Farmer, Explorer and Smith are Minecraft-flavoured backgrounds of our own, and the Artificer is a class of
+our own.
 
 | Species | Backgrounds | Classes |
 | --- | --- | --- |
-| `dragonborn`, `dwarf`, `elf`, `gnome`, `goliath`, `halfling`, `human`, `orc`, `tiefling` | `acolyte`, `criminal`, `sage`, `soldier`, `miner`, `farmer`, `explorer`, `smith` | `barbarian`, `bard`, `cleric`, `druid`, `fighter`, `monk`, `paladin`, `ranger`, `rogue`, `sorcerer`, `warlock`, `wizard` |
+| `dragonborn`, `dwarf`, `elf`, `gnome`, `goliath`, `halfling`, `human`, `orc`, `tiefling` | `acolyte`, `criminal`, `sage`, `soldier`, `miner`, `farmer`, `explorer`, `smith` | `artificer`, `barbarian`, `bard`, `cleric`, `druid`, `fighter`, `monk`, `paladin`, `ranger`, `rogue`, `sorcerer`, `warlock`, `wizard` |
 
 ## What each one does
 
@@ -31,7 +32,7 @@ Farmer, Explorer and Smith are Minecraft-flavoured backgrounds of our own.
   [body.md](body.md#max-health)) and the Hit Dice spent on rests (see [rests.md](rests.md)). Fighters and
   Rogues earn extra ability score improvements, Rogues and Bards Expertise, and Fighters, Barbarians,
   Monks, Paladins and Rangers Extra Attack (see [levelling.md](levelling.md)); there are no other class
-  features yet.
+  features yet. A class can also have a kit, handed out with the background's: the Artificer has one.
 
 ## Skills
 
@@ -110,7 +111,7 @@ Example: [examples/background.json](examples/background.json)
 - `skills`: skill ids (see [skills.md](skills.md#skill-ids)).
 - `kit`: stacks with an `item` id and a `count` (default `1`). An entry naming no registered item,
   or with a count below `1`, is skipped with a warning, so a kit naming another mod's items still
-  loads without that mod.
+  loads without that mod. `or` names the item to give instead when `item` is not registered.
 
 Rejected when `abilities` is missing, empty, repeats an ability or names an unknown one, or when a
 skill is not loaded.
@@ -126,7 +127,9 @@ Example: [examples/class.json](examples/class.json)
   "hit_die": 10,
   "saves": ["str", "con"],
   "skills": { "choose": 2, "from": ["athletics", "history", "insight", "perception"] },
-  "suggested_order": ["str", "con", "dex", "wis", "int", "cha"]
+  "suggested_order": ["str", "con", "dex", "wis", "int", "cha"],
+  "training": ["simple_weapons", "martial_weapons", "light_armor", "shields"],
+  "kit": [{ "item": "minecraft:crossbow", "count": 1 }]
 }
 ```
 
@@ -138,6 +141,12 @@ Example: [examples/class.json](examples/class.json)
 - `suggested_order`: abilities from most to least important. It may list only the first few; the
   rest follow in STR to CHA order. The class page reads it as "Highest score in STR, then CON, …,
   lowest in CHA", and **Use Suggested** on the scores page places the highest values in this order.
+
+- `training`: ids of what the class is trained with; without a namespace, `checks`. Checks only keeps the
+  list, other mods read it with `ChecksApi.isTrained`. The shipped classes use `simple_weapons`,
+  `martial_weapons`, `martial_finesse_weapons`, `martial_light_weapons`, `firearms`, `gunsmithing`,
+  `weapon_mastery`, `light_armor`, `medium_armor`, `heavy_armor` and `shields`.
+- `kit`: like a background's.
 
 Rejected when `hit_die` is missing or below `1`, `skills.choose` is negative, or an ability is
 unknown or repeated.
