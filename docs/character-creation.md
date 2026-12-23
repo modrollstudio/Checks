@@ -111,7 +111,7 @@ was built from:
 - the method is allowed and, after rolling, is the rolled one
 
 A refused submission saves nothing and hands out no kit. The player gets a chat line saying why, and
-the screen reopens. An accepted one hands out the background's starting kit, once.
+the screen reopens. An accepted one hands out the background's and the class's starting kits, once.
 
 ## How a character ranks
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.7 — unreleased (alpha)
+## 0.2.7 — 2026-12-23 (alpha)
 
 Update clients and the server together.
 
