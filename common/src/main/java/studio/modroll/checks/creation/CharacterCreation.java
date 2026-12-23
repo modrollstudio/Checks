@@ -112,8 +112,12 @@ public final class CharacterCreation {
         return settings().enabled() ? character(player).build() : Optional.empty();
     }
 
+    public static boolean usesPresets() {
+        return settings().enabled() && settings().presets().enabled();
+    }
+
     public static Optional<PresetChoices> activePresets(ServerPlayer player) {
-        return settings().presets().enabled() ? activeBuild(player).map(CharacterBuild::choices) : Optional.empty();
+        return usesPresets() ? activeBuild(player).map(CharacterBuild::choices) : Optional.empty();
     }
 
     private static PresetOffer presetOffer(ScoresConfig.PresetSettings settings) {
@@ -156,6 +160,9 @@ public final class CharacterCreation {
         offer.presets()
                 .background(submission.choices().background())
                 .ifPresent(background -> StartingKit.give(player, background.kit()));
+        offer.presets()
+                .classPreset(submission.choices().classPreset())
+                .ifPresent(classPreset -> StartingKit.give(player, classPreset.kit()));
         player.sendSystemMessage(Component.translatable("checks.creation.confirmed"));
         changed(player, CharacterChange.CREATED);
     }

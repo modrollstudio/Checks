@@ -7,5 +7,7 @@
     "choose": 2,
     "from": ["acrobatics", "animal_handling", "athletics", "history", "insight", "intimidation", "persuasion", "perception", "survival"]
   },
-  "suggested_order": ["str", "con", "dex", "wis", "int", "cha"]
+  "suggested_order": ["str", "con", "dex", "wis", "int", "cha"],
+  "training": ["simple_weapons", "martial_weapons", "light_armor", "shields"],
+  "kit": [{ "item": "minecraft:crossbow", "count": 1 }]
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.7 — 2026-12-23 (alpha)
+
+Update clients and the server together.
+
+- A new class of our own: the **Artificer**, a tinkerer. Hit Die d8, Constitution and Intelligence saves, two skills, and a starting kit: a crossbow and 20 arrows, or a pistol and 20 bullets with Critfall: Treasury. No abilities of its own yet.
+- For packs and other mods: a class file can list a `training`, what the class is trained with, and a `kit`, like a background's. A kit entry can name a second item in `or`, for when the first belongs to a mod that is not installed. Every shipped class lists its weapon and armor training.
+- For other mods: `ChecksApi.isTrained(player, training)`. Checks itself does nothing with a training yet.
+- Updated hand drawn mod icon.
+
 ## 0.2.6 — 2026-12-15 (alpha)
 
 - `/checks get` shows another player's or a mob's scores to ops only, as `/checks roll` for a target already was. Players may name themselves.

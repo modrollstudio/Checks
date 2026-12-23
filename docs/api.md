@@ -46,6 +46,7 @@ their level and `abilityScore` includes their chosen ability score improvements.
 | Method | Value |
 | --- | --- |
 | `characterClass(player)` | the id of the player's class, such as `checks:wizard`, as an `Optional<ResourceLocation>` |
+| `isTrained(player, training)` | whether the player's class lists that training, such as `checks:firearms` (see [presets.md](presets.md#class)); always `true` while `creation.enabled` or `creation.presets.enabled` is `false`, and `false` for a Custom class or no character |
 | `level(player)` | the player's character level, `1..20`; `1` while levelling is disabled |
 | `experience(player)` | the player's total character XP; `0` while levelling is disabled |
 | `attacksPerAction(entity)` | the attacks one Attack action makes: `1`, plus Extra Attack from a player's class and level |

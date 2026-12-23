@@ -23,5 +23,11 @@
     "cha",
     "dex",
     "int"
+  ],
+  "training": [
+    "simple_weapons",
+    "light_armor",
+    "medium_armor",
+    "shields"
   ]
 }

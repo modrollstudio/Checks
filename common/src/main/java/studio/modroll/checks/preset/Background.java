@@ -2,10 +2,8 @@ package studio.modroll.checks.preset;
 
 import com.google.gson.JsonObject;
 import io.netty.buffer.ByteBuf;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -59,7 +57,7 @@ public record Background(
             throw new IllegalArgumentException("'abilities' must list at least one ability");
         }
         List<ResourceLocation> skillIds = parseSkills(j, skills);
-        List<KitItem> kit = parseKit(j, itemExists);
+        List<KitItem> kit = PresetJson.kit(j, itemExists);
         ResourceLocation icon = PresetJson.icon(j, PresetKind.BACKGROUND, itemExists);
         j.finish();
         return new Background(id, abilities, skillIds, kit, icon);
@@ -73,20 +71,5 @@ public record Background(
                 .map(Skill::id)
                 .distinct()
                 .toList();
-    }
-
-    private static List<KitItem> parseKit(LenientJson json, Predicate<ResourceLocation> itemExists) {
-        List<KitItem> kit = new ArrayList<>();
-        for (LenientJson entry : json.objectList("kit")) {
-            Optional<ResourceLocation> item =
-                    entry.optionalString("item").map(ResourceLocation::tryParse).filter(itemExists);
-            OptionalInt count = entry.optionalInt("count");
-            if (item.isEmpty() || count.orElse(1) < 1) {
-                entry.warn("skipped: needs a registered 'item' and a 'count' of at least 1");
-                continue;
-            }
-            kit.add(new KitItem(item.get(), count.orElse(1)));
-        }
-        return kit;
     }
 }

@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "icon": "minecraft:comparator",
+  "hit_die": 8,
+  "saves": [
+    "con",
+    "int"
+  ],
+  "skills": {
+    "choose": 2,
+    "from": [
+      "arcana",
+      "history",
+      "investigation",
+      "medicine",
+      "nature",
+      "perception",
+      "sleight_of_hand"
+    ]
+  },
+  "suggested_order": [
+    "int",
+    "con",
+    "dex",
+    "wis",
+    "cha",
+    "str"
+  ],
+  "training": [
+    "simple_weapons",
+    "firearms",
+    "gunsmithing",
+    "light_armor",
+    "medium_armor",
+    "shields"
+  ],
+  "kit": [
+    {
+      "item": "critfall_treasury:pistol",
+      "or": "minecraft:crossbow",
+      "count": 1
+    },
+    {
+      "item": "critfall_treasury:firearm_bullet",
+      "or": "minecraft:arrow",
+      "count": 20
+    }
+  ]
+}

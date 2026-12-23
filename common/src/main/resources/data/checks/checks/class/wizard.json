@@ -25,5 +25,8 @@
     "wis",
     "cha",
     "str"
+  ],
+  "training": [
+    "simple_weapons"
   ]
 }

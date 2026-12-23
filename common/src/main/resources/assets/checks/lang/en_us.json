@@ -260,6 +260,8 @@
   "checks.background.checks.explorer.desc": "You roamed far from home, mapping wild places and searching old ruins.",
   "checks.background.checks.smith": "Smith",
   "checks.background.checks.smith.desc": "You worked a forge, shaping metal and trading what you made.",
+  "checks.class.checks.artificer": "Artificer",
+  "checks.class.checks.artificer.desc": "A tinkerer who trusts gears, black powder and a good plan. Knows how to build a gun and how to aim it.",
   "checks.class.checks.barbarian": "Barbarian",
   "checks.class.checks.barbarian.desc": "A fierce warrior who fights with primal rage.",
   "checks.class.checks.bard": "Bard",
