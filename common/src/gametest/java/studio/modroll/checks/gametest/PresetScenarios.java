@@ -78,7 +78,7 @@ public final class PresetScenarios {
     public static void shippedPresetsLoad(GameTestHelper helper) {
         expectEquals(helper, 9, Presets.SPECIES.all().size(), "shipped species");
         expectEquals(helper, 8, Presets.BACKGROUNDS.all().size(), "shipped backgrounds");
-        expectEquals(helper, 12, Presets.CLASSES.all().size(), "shipped classes");
+        expectEquals(helper, 13, Presets.CLASSES.all().size(), "shipped classes");
         expectOwnIcons(helper, PresetKind.SPECIES, Presets.SPECIES.all().values());
         expectOwnIcons(helper, PresetKind.BACKGROUND, Presets.BACKGROUNDS.all().values());
         expectOwnIcons(helper, PresetKind.CLASS, Presets.CLASSES.all().values());
@@ -287,6 +287,29 @@ public final class PresetScenarios {
             expectKit(helper, second, "after submitting again");
         } finally {
             logout(helper, second);
+        }
+        helper.succeed();
+    }
+
+    public static void theArtificerStartsWithATrainingAndAKit(GameTestHelper helper) {
+        PresetChoices artificer = new PresetChoices(
+                ELF_SOLDIER_FIGHTER.species(),
+                ELF_SOLDIER_FIGHTER.background(),
+                Optional.of(Checks.id("artificer")),
+                ELF_SOLDIER_FIGHTER.size());
+        ServerPlayer player = login(helper, newProfile("checks-pr-art"));
+        try {
+            expect(helper, !ChecksApi.isTrained(player, Checks.id("firearms")), "trained before having a class");
+            Optional<Rejection> refused =
+                    submit(player, STR_TWO_CON_ONE, List.of(Checks.id("arcana"), Checks.id("history")), artificer);
+            expect(helper, refused.isEmpty(), "refused: " + refused);
+            expectKit(helper, player, "of the background");
+            expectEquals(helper, 1, player.getInventory().countItem(Items.CROSSBOW), "crossbows of the class");
+            expectEquals(helper, 20, player.getInventory().countItem(Items.ARROW), "arrows of the class");
+            expect(helper, ChecksApi.isTrained(player, Checks.id("firearms")), "not trained with guns");
+            expect(helper, !ChecksApi.isTrained(player, Checks.id("martial_weapons")), "trained with martial weapons");
+        } finally {
+            logout(helper, player);
         }
         helper.succeed();
     }

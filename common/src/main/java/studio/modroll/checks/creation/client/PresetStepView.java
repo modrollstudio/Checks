@@ -372,9 +372,13 @@ final class PresetStepView implements StepView {
                 blocks.add(new Bullet(SheetText.skillName(skill), Frames.GOLD_TEXT, () -> skillTooltip(skill)));
             }
         }
-        if (!background.kit().isEmpty()) {
+        addKit(blocks, background.kit());
+    }
+
+    private static void addKit(List<Block> blocks, List<KitItem> kit) {
+        if (!kit.isEmpty()) {
             addHeading(blocks, "kit");
-            blocks.add(new Kit(background.kit()));
+            blocks.add(new Kit(kit));
         }
     }
 
@@ -400,6 +404,7 @@ final class PresetStepView implements StepView {
                 SheetText.suggestedOrder(classPreset.suggestedOrder()),
                 Frames.TEXT,
                 () -> List.of(Component.translatable(KEY + "suggested.tooltip"))));
+        addKit(blocks, classPreset.kit());
     }
 
     private static void addHeading(List<Block> blocks, String key) {

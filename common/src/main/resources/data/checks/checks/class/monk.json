@@ -24,5 +24,9 @@
     "str",
     "int",
     "cha"
+  ],
+  "training": [
+    "simple_weapons",
+    "martial_light_weapons"
   ]
 }

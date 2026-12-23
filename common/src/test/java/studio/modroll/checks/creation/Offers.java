@@ -82,6 +82,8 @@ final class Offers {
                                     Ability.INTELLIGENCE,
                                     Ability.CHARISMA),
                             10,
+                            List.of(),
+                            List.of(),
                             PresetKind.CLASS.defaultIcon()),
                     new ClassPreset(
                             WIZARD,
@@ -96,6 +98,8 @@ final class Offers {
                                     Ability.CHARISMA,
                                     Ability.STRENGTH),
                             6,
+                            List.of(),
+                            List.of(),
                             PresetKind.CLASS.defaultIcon())),
             PRESET_DEFAULTS.bonusOptions(),
             PRESET_DEFAULTS.bonusMaxScore());

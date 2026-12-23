@@ -61,6 +61,17 @@ public final class ChecksApi {
         return Levelling.classId(player);
     }
 
+    /**
+     * Whether the player's class lists {@code training}, such as {@code checks:firearms}. Without classes, everyone has
+     * every training.
+     */
+    public static boolean isTrained(ServerPlayer player, ResourceLocation training) {
+        return !CharacterCreation.usesPresets()
+                || Levelling.classPreset(player)
+                        .filter(preset -> preset.training().contains(training))
+                        .isPresent();
+    }
+
     public static void onCharacterChanged(Consumer<CharacterEvent> listener) {
         CharacterCreation.addListener(listener);
     }

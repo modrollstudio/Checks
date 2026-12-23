@@ -44,6 +44,11 @@ public class PresetGameTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public void theArtificerStartsWithATrainingAndAKit(GameTestHelper helper) {
+        PresetScenarios.theArtificerStartsWithATrainingAndAKit(helper);
+    }
+
+    @GameTest(template = TEMPLATE)
     public void presetsPersistInTheWorldSave(GameTestHelper helper) {
         PresetScenarios.presetsPersistInTheWorldSave(helper);
     }

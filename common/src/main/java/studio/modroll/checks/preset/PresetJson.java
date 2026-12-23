@@ -3,6 +3,7 @@ package studio.modroll.checks.preset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +40,26 @@ final class PresetJson {
             throw new IllegalArgumentException("'" + text + "' is not a valid id");
         }
         return id;
+    }
+
+    static List<KitItem> kit(LenientJson json, Predicate<ResourceLocation> itemExists) {
+        List<KitItem> kit = new ArrayList<>();
+        for (LenientJson entry : json.objectList("kit")) {
+            Optional<ResourceLocation> instead = item(entry, "or", itemExists);
+            Optional<ResourceLocation> item = item(entry, "item", itemExists).or(() -> instead);
+            OptionalInt count = entry.optionalInt("count");
+            if (item.isEmpty() || count.orElse(1) < 1) {
+                entry.warn("skipped: needs a registered 'item' and a 'count' of at least 1");
+                continue;
+            }
+            kit.add(new KitItem(item.get(), count.orElse(1)));
+        }
+        return kit;
+    }
+
+    private static Optional<ResourceLocation> item(
+            LenientJson json, String key, Predicate<ResourceLocation> itemExists) {
+        return json.optionalString(key).map(ResourceLocation::tryParse).filter(itemExists);
     }
 
     static ResourceLocation icon(LenientJson json, PresetKind kind, Predicate<ResourceLocation> itemExists) {

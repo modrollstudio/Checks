@@ -52,7 +52,7 @@ class ShippedPresetsTest {
     void everyShippedPresetParsesCleanly() {
         assertEquals(9, species().size());
         assertEquals(8, backgrounds().size());
-        assertEquals(12, classes().size());
+        assertEquals(13, classes().size());
         assertEquals(List.of(), warnings);
     }
 
@@ -98,6 +98,19 @@ class ShippedPresetsTest {
         assertEquals(
                 skills.size(), classes().get(Checks.id("bard")).skillOptions().size());
         assertEquals(4, classes().get(Checks.id("rogue")).skillChoices());
+    }
+
+    @Test
+    void everyClassIsTrainedWithSimpleWeaponsAndOnlyTheArtificerWithGuns() {
+        for (ClassPreset classPreset : classes().values()) {
+            boolean artificer = classPreset.id().equals(Checks.id("artificer"));
+            assertTrue(
+                    classPreset.training().contains(Checks.id("simple_weapons")),
+                    classPreset.id().toString());
+            assertEquals(artificer, classPreset.training().contains(Checks.id("firearms")));
+            assertEquals(artificer, classPreset.training().contains(Checks.id("gunsmithing")));
+            assertEquals(artificer, !classPreset.kit().isEmpty());
+        }
     }
 
     @Test

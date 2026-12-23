@@ -14,6 +14,7 @@ import java.util.function.Predicate;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import studio.modroll.checks.Checks;
 import studio.modroll.checks.ability.Abilities;
 import studio.modroll.checks.api.Ability;
 import studio.modroll.checks.api.Skill;
@@ -26,6 +27,8 @@ public record ClassPreset(
         int skillChoices,
         List<Ability> suggestedOrder,
         int hitDie,
+        List<ResourceLocation> training,
+        List<KitItem> kit,
         ResourceLocation icon)
         implements Preset {
 
@@ -37,6 +40,8 @@ public record ClassPreset(
     private static final StreamCodec<ByteBuf, List<ResourceLocation>> IDS =
             ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list());
 
+    private static final StreamCodec<ByteBuf, List<KitItem>> KIT = KitItem.STREAM_CODEC.apply(ByteBufCodecs.list());
+
     // Written out by hand: StreamCodec.composite takes at most six fields.
     public static final StreamCodec<ByteBuf, ClassPreset> STREAM_CODEC = StreamCodec.of(
             (buffer, preset) -> {
@@ -46,6 +51,8 @@ public record ClassPreset(
                 ByteBufCodecs.VAR_INT.encode(buffer, preset.skillChoices());
                 ABILITIES.encode(buffer, preset.suggestedOrder());
                 ByteBufCodecs.VAR_INT.encode(buffer, preset.hitDie());
+                IDS.encode(buffer, preset.training());
+                KIT.encode(buffer, preset.kit());
                 ResourceLocation.STREAM_CODEC.encode(buffer, preset.icon());
             },
             buffer -> new ClassPreset(
@@ -55,12 +62,16 @@ public record ClassPreset(
                     ByteBufCodecs.VAR_INT.decode(buffer),
                     ABILITIES.decode(buffer),
                     ByteBufCodecs.VAR_INT.decode(buffer),
+                    IDS.decode(buffer),
+                    KIT.decode(buffer),
                     ResourceLocation.STREAM_CODEC.decode(buffer)));
 
     public ClassPreset {
         saves = List.copyOf(saves);
         skillOptions = List.copyOf(skillOptions);
         suggestedOrder = List.copyOf(suggestedOrder);
+        training = List.copyOf(training);
+        kit = List.copyOf(kit);
     }
 
     public static ClassPreset parse(
@@ -81,9 +92,14 @@ public record ClassPreset(
         int choices = parseChoices(skillJson.optionalInt("choose"));
         List<ResourceLocation> options = parseOptions(skillJson, skills, allSkills);
         List<Ability> order = completeOrder(PresetJson.abilities(j, "suggested_order"));
+        List<ResourceLocation> training = j.stringList("training").stream()
+                .map(text -> PresetJson.id(text, Checks.MOD_ID))
+                .distinct()
+                .toList();
+        List<KitItem> kit = PresetJson.kit(j, itemExists);
         ResourceLocation icon = PresetJson.icon(j, PresetKind.CLASS, itemExists);
         j.finish();
-        return new ClassPreset(id, saves, options, choices, order, hitDie, icon);
+        return new ClassPreset(id, saves, options, choices, order, hitDie, training, kit, icon);
     }
 
     private static int parseChoices(OptionalInt choose) {

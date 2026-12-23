@@ -165,6 +165,11 @@ final class SummaryStepView implements StepView {
     }
 
     private List<KitItem> kit() {
-        return host.draft().background().map(Background::kit).orElse(List.of());
+        CreationDraft draft = host.draft();
+        return Stream.concat(
+                        draft.background().stream().map(Background::kit),
+                        draft.classPreset().stream().map(ClassPreset::kit))
+                .flatMap(Collection::stream)
+                .toList();
     }
 }
